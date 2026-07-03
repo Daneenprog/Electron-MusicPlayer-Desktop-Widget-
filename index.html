@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Cassette player</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <div class="widget">
+      <div class="deck">
+        <div class="screw screw-tl"></div>
+        <div class="screw screw-tr"></div>
+        <div class="screw screw-bl"></div>
+        <div class="screw screw-br"></div>
+
+        <div class="label">
+          <p class="track-title" id="trackTitle">no tape loaded</p>
+          <p class="track-artist" id="trackArtist">click to load a file</p>
+        </div>
+
+        <div class="reels">
+          <div class="reel" id="reelLeft">
+            <span class="hub"></span>
+          </div>
+          <div class="tape-window">
+            <div class="tape-fill" id="tapeFill"></div>
+          </div>
+          <div class="reel" id="reelRight">
+            <span class="hub"></span>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="prevBtn" class="btn" aria-label="Previous" title="Previous">&#9664;&#9664;</button>
+          <button id="playBtn" class="btn btn-play" aria-label="Play" title="Play">&#9654;</button>
+          <button id="nextBtn" class="btn" aria-label="Next" title="Next">&#9654;&#9654;</button>
+          <button id="loadBtn" class="btn btn-load" aria-label="Load file" title="Load a track">+</button>
+        </div>
+      </div>
+    </div>
+
+    <input type="file" id="fileInput" accept="audio/*" multiple hidden />
+    <audio id="audio"></audio>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,177 @@
+:root {
+  --shell: #23262b;
+  --shell-edge: #2e323a;
+  --label: #fbf6ec;
+  --accent: #4b6455;
+  --muted: #8a8776;
+  --brass: #b8935a;
+  --brass-dark: #6e5636;
+  --ink: #23231f;
+  --tape: #3d2b1f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  background: transparent;
+  overflow: hidden;
+  user-select: none;
+  -webkit-app-region: drag;
+}
+
+.widget {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.deck {
+  position: relative;
+  width: 260px;
+  height: 160px;
+  background: var(--shell);
+  border-radius: 14px;
+  border: 1px solid var(--shell-edge);
+  padding: 14px 16px 12px;
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.35));
+}
+
+.screw {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #45484f;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.screw-tl { top: 8px; left: 8px; }
+.screw-tr { top: 8px; right: 8px; }
+.screw-bl { bottom: 8px; left: 8px; }
+.screw-br { bottom: 8px; right: 8px; }
+
+.label {
+  background: var(--label);
+  border-radius: 4px;
+  padding: 6px 10px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.track-title {
+  margin: 0;
+  font-family: "Space Mono", monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-artist {
+  margin: 2px 0 0;
+  font-family: "Space Mono", monospace;
+  font-size: 10px;
+  color: var(--accent);
+}
+
+.reels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  margin-bottom: 12px;
+}
+
+.reel {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, var(--brass) 0%, var(--brass) 55%, var(--shell-edge) 56%, var(--shell-edge) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-app-region: no-drag;
+}
+
+.reel.spinning {
+  animation: spin 1.8s linear infinite;
+}
+
+.hub {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--brass-dark);
+}
+
+.tape-window {
+  flex: 1;
+  height: 8px;
+  margin: 0 10px;
+  background: var(--shell-edge);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.tape-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--tape);
+  transition: width 0.2s linear;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  -webkit-app-region: no-drag;
+}
+
+.btn {
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--label);
+  background: var(--shell-edge);
+  border: none;
+  border-radius: 6px;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #383c45;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn-play {
+  background: var(--brass);
+  color: var(--ink);
+  padding: 7px 14px;
+}
+
+.btn-play:hover {
+  background: #c7a06a;
+}
+
+.btn-load {
+  color: var(--muted);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
